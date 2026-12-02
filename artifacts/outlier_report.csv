@@ -1,0 +1,11 @@
+feature,q1,q3,lower_fence,upper_fence,outliers,outlier_pct,p99,action
+Age,29.0,54.0,-8.5,91.5,0,0.0,65.0,retained (valid customer behaviour)
+Tenure_Months,16.0,46.0,-29.0,91.0,0,0.0,60.0,retained (valid customer behaviour)
+Total_Orders,4.0,10.0,-5.0,19.0,25,0.5,18.0,retained (valid customer behaviour)
+Avg_Order_Value,965.835,1521.07,132.983,2353.922,17,0.34,2188.832,retained (valid customer behaviour) | 99th-percentile cap used only in robustness check
+Days_Since_Last_Order,24.0,64.0,-36.0,124.0,138,2.76,147.0,retained (valid customer behaviour)
+Discount_Usage_Pct,16.2,38.9,-17.85,72.95,33,0.66,71.0,retained (valid customer behaviour)
+Website_Visits_Per_Month,6.0,10.0,0.0,16.0,15,0.3,15.0,retained (valid customer behaviour) | 99th-percentile cap used only in robustness check
+Customer_Support_Calls,0.0,2.0,-3.0,5.0,5,0.1,4.0,retained (valid customer behaviour)
+Avg_Delivery_Delay_Days,0.7,2.2,-1.55,4.45,185,3.7,5.6,retained (valid customer behaviour) | 99th-percentile cap used only in robustness check
+Satisfaction_Score,3.0,4.0,1.5,5.5,34,0.68,5.0,retained (valid customer behaviour)

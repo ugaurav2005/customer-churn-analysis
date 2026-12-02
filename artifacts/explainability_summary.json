@@ -1,0 +1,139 @@
+{
+  "model": "Random Forest",
+  "method": "SHAP TreeExplainer",
+  "top_global_drivers": [
+    {
+      "feature": "Recency Ratio",
+      "mean_abs_shap": 0.067,
+      "share": 0.2047
+    },
+    {
+      "feature": "Days Since Last Order",
+      "mean_abs_shap": 0.0592,
+      "share": 0.181
+    },
+    {
+      "feature": "Satisfaction Score",
+      "mean_abs_shap": 0.0557,
+      "share": 0.1702
+    },
+    {
+      "feature": "Avg Delivery Delay Days",
+      "mean_abs_shap": 0.0318,
+      "share": 0.0971
+    },
+    {
+      "feature": "Low Satisfaction Flag",
+      "mean_abs_shap": 0.0256,
+      "share": 0.0782
+    },
+    {
+      "feature": "Support Calls Per Order",
+      "mean_abs_shap": 0.0236,
+      "share": 0.0721
+    },
+    {
+      "feature": "Tenure Months",
+      "mean_abs_shap": 0.0093,
+      "share": 0.0285
+    },
+    {
+      "feature": "Customer Support Calls",
+      "mean_abs_shap": 0.0083,
+      "share": 0.0255
+    },
+    {
+      "feature": "Revenue To Date",
+      "mean_abs_shap": 0.0063,
+      "share": 0.0193
+    },
+    {
+      "feature": "Avg Order Value",
+      "mean_abs_shap": 0.0058,
+      "share": 0.0177
+    }
+  ],
+  "base_value_mean_log_odds": 0.5005,
+  "examples": [
+    {
+      "customer_id": "CUST02691",
+      "churn_probability": 0.8571,
+      "threshold": 0.12,
+      "decision": "retention offer",
+      "base_log_odds_value": 0.5005,
+      "top_risk_increasing": [
+        {
+          "feature": "Days Since Last Order",
+          "value": 114.0,
+          "impact": 0.1773
+        },
+        {
+          "feature": "Recency Ratio",
+          "value": 0.163,
+          "impact": 0.1155
+        },
+        {
+          "feature": "Satisfaction Score",
+          "value": 3.0,
+          "impact": 0.0386
+        }
+      ],
+      "top_risk_reducing": [
+        {
+          "feature": "Low Satisfaction Flag",
+          "value": 0.0,
+          "impact": -0.0114
+        },
+        {
+          "feature": "Tenure Months",
+          "value": 23.0,
+          "impact": -0.0072
+        },
+        {
+          "feature": "Delivery Delay Flag",
+          "value": 0.0,
+          "impact": -0.0019
+        }
+      ],
+      "narrative": "Customer CUST02691 has a 86% churn probability. The strongest risk signals are Days Since Last Order = 114.0, Recency Ratio = 0.163, Satisfaction Score = 3.0. The main protective signals are Low Satisfaction Flag = 0.0, Tenure Months = 23.0, Delivery Delay Flag = 0.0."
+    },
+    {
+      "customer_id": "CUST02466",
+      "churn_probability": 0.006,
+      "threshold": 0.12,
+      "decision": "no action",
+      "base_log_odds_value": 0.5005,
+      "top_risk_increasing": [
+        {
+          "feature": "Total Orders",
+          "value": 7.0,
+          "impact": 0.0011
+        },
+        {
+          "feature": "City Lucknow",
+          "value": 0.0,
+          "impact": 0.0001
+        }
+      ],
+      "top_risk_reducing": [
+        {
+          "feature": "Satisfaction Score",
+          "value": 5.0,
+          "impact": -0.1003
+        },
+        {
+          "feature": "Recency Ratio",
+          "value": 0.012,
+          "impact": -0.0826
+        },
+        {
+          "feature": "Days Since Last Order",
+          "value": 10.0,
+          "impact": -0.0534
+        }
+      ],
+      "narrative": "Customer CUST02466 has a 1% churn probability. The strongest risk signals are Total Orders = 7.0, City Lucknow = 0.0. The main protective signals are Satisfaction Score = 5.0, Recency Ratio = 0.012, Days Since Last Order = 10.0."
+    }
+  ],
+  "interpretation_note": "SHAP values are additive on the model's log-odds scale; they explain the model, not causal effects. Correlated features (e.g. tenure and orders) share credit."
+}

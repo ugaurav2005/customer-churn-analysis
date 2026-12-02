@@ -1,0 +1,272 @@
+{
+  "model": "Random Forest",
+  "threshold": 0.12,
+  "assumptions": {
+    "currency": "INR",
+    "gross_margin_on_orders": 0.3,
+    "horizon_months": 12,
+    "retention_offer_cost": 150.0,
+    "contact_cost": 20.0,
+    "total_cost_per_targeted_customer": 170.0,
+    "assumed_retention_uplift": 0.25,
+    "average_12m_customer_value": 1302.0,
+    "median_12m_customer_value": 1029.0,
+    "holdout_churn_rate": 0.181,
+    "avg_order_value": 1244.0,
+    "avg_orders_per_month": 0.283,
+    "clv_formula": "orders/month (capped at 3) x 12 months x AOV x 30% contribution margin"
+  },
+  "holdout": {
+    "customers": 1000,
+    "at_risk_customers": 504,
+    "at_risk_share": 0.504,
+    "expected_churners_identified": 156.1,
+    "value_at_risk_12m": 272952.0,
+    "campaign_on_all_at_risk": {
+      "targeted": 504,
+      "expected_churners": 156.1,
+      "expected_saved_customers": 39.0,
+      "retained_value": 57171.0,
+      "campaign_cost": 85680.0,
+      "net_benefit": -28509.0,
+      "roi": -0.33
+    },
+    "random_targeting_same_size": {
+      "targeted": 504,
+      "expected_churners": 91.2,
+      "expected_saved_customers": 22.8,
+      "retained_value": 29683.0,
+      "campaign_cost": 85680.0,
+      "net_benefit": -55997.0,
+      "roi": -0.65
+    },
+    "top_20pct_risk": {
+      "targeted": 200,
+      "expected_churners": 93.6,
+      "expected_saved_customers": 23.4,
+      "retained_value": 33335.0,
+      "campaign_cost": 34000.0,
+      "net_benefit": -665.0,
+      "roi": -0.02
+    },
+    "top_20pct_value": {
+      "targeted": 200,
+      "expected_churners": 80.2,
+      "expected_saved_customers": 20.1,
+      "retained_value": 42906.0,
+      "campaign_cost": 34000.0,
+      "net_benefit": 8906.0,
+      "roi": 0.26
+    },
+    "prob_ge_0.5": {
+      "targeted": 75,
+      "expected_churners": 44.5,
+      "expected_saved_customers": 11.1,
+      "retained_value": 16697.0,
+      "campaign_cost": 12750.0,
+      "net_benefit": 3947.0,
+      "roi": 0.31
+    },
+    "random_top_20pct": {
+      "targeted": 200,
+      "expected_churners": 36.2,
+      "expected_saved_customers": 9.0,
+      "retained_value": 11779.0,
+      "campaign_cost": 34000.0,
+      "net_benefit": -22221.0,
+      "roi": -0.65
+    },
+    "capture_at_top_20pct": 0.4641,
+    "capture_value_at_top_20pct": 0.3591,
+    "lift_vs_random_top_20pct": 2.3,
+    "break_even_uplift_top_20pct_value": 0.1981,
+    "avg_probability_top_20pct_value": 0.4012,
+    "avg_value_top_20pct_value": 2466.0
+  },
+  "scenarios": [
+    {
+      "Scenario": "All customers above threshold",
+      "Targeted": 504,
+      "Expected churners": 156.1,
+      "Expected saves": 39.0,
+      "Retained value": 57171.0,
+      "Campaign cost": 85680.0,
+      "Net benefit": -28509.0,
+      "ROI": -0.33
+    },
+    {
+      "Scenario": "Top 20% by churn risk",
+      "Targeted": 200,
+      "Expected churners": 93.6,
+      "Expected saves": 23.4,
+      "Retained value": 33335.0,
+      "Campaign cost": 34000.0,
+      "Net benefit": -665.0,
+      "ROI": -0.02
+    },
+    {
+      "Scenario": "Top 20% by expected value at risk",
+      "Targeted": 200,
+      "Expected churners": 80.2,
+      "Expected saves": 20.1,
+      "Retained value": 42906.0,
+      "Campaign cost": 34000.0,
+      "Net benefit": 8906.0,
+      "ROI": 0.26
+    },
+    {
+      "Scenario": "Churn probability >= 0.50",
+      "Targeted": 75,
+      "Expected churners": 44.5,
+      "Expected saves": 11.1,
+      "Retained value": 16697.0,
+      "Campaign cost": 12750.0,
+      "Net benefit": 3947.0,
+      "ROI": 0.31
+    },
+    {
+      "Scenario": "Random 20% (status quo)",
+      "Targeted": 200,
+      "Expected churners": 36.2,
+      "Expected saves": 9.0,
+      "Retained value": 11779.0,
+      "Campaign cost": 34000.0,
+      "Net benefit": -22221.0,
+      "ROI": -0.65
+    }
+  ],
+  "full_base_planning": {
+    "selection": "top 20% by expected 12-month value at risk (calibrated churn probability x customer value)",
+    "customers": 5000,
+    "scale_factor": 5.0,
+    "targeted_customers": 1000,
+    "retained_value": 214530.0,
+    "campaign_cost": 170000.0,
+    "net_benefit": 44530.0,
+    "roi": 0.26,
+    "random_targeting_net_benefit": -111105.0,
+    "incremental_net_benefit_vs_random": 155635.0,
+    "value_at_risk_total": 1364760.0,
+    "break_even_uplift": 0.1981
+  },
+  "segment_actions": [
+    {
+      "segment": "Cost-sensitive occasional",
+      "customers": 1772,
+      "share_of_base": 0.3544,
+      "avg_churn_probability": 0.1971,
+      "at_risk_customers": 1004,
+      "at_risk_share": 0.5666,
+      "observed_churn_rate": 0.171,
+      "avg_customer_value_12m": 1513.0,
+      "value_at_risk_12m": 575762.0,
+      "risk_tier": "Medium",
+      "value_tier": "Low",
+      "recommended_action": "Email/push re-activation series; test free-shipping threshold instead of discounts."
+    },
+    {
+      "segment": "VIP at risk",
+      "customers": 898,
+      "share_of_base": 0.1796,
+      "avg_churn_probability": 0.2538,
+      "at_risk_customers": 561,
+      "at_risk_share": 0.6247,
+      "observed_churn_rate": 0.2539,
+      "avg_customer_value_12m": 1143.0,
+      "value_at_risk_12m": 276734.0,
+      "risk_tier": "High",
+      "value_tier": "High",
+      "recommended_action": "Named account manager, priority delivery promise and a personalised win-back offer within 7 days."
+    },
+    {
+      "segment": "Flight-risk core",
+      "customers": 688,
+      "share_of_base": 0.1376,
+      "avg_churn_probability": 0.3079,
+      "at_risk_customers": 586,
+      "at_risk_share": 0.8517,
+      "observed_churn_rate": 0.3241,
+      "avg_customer_value_12m": 1184.0,
+      "value_at_risk_12m": 259388.0,
+      "risk_tier": "High",
+      "value_tier": "Medium",
+      "recommended_action": "Service-recovery call to resolve delivery/support issues, then a time-limited 15% loyalty voucher."
+    },
+    {
+      "segment": "Loyal VIPs",
+      "customers": 1642,
+      "share_of_base": 0.3284,
+      "avg_churn_probability": 0.1003,
+      "at_risk_customers": 310,
+      "at_risk_share": 0.1888,
+      "observed_churn_rate": 0.0926,
+      "avg_customer_value_12m": 1110.0,
+      "value_at_risk_12m": 181592.0,
+      "risk_tier": "Low",
+      "value_tier": "High",
+      "recommended_action": "Loyalty tier, referral rewards and exclusive product drops; protect with service SLAs."
+    }
+  ],
+  "sensitivity": [
+    {
+      "uplift": "15%",
+      "offer_cost": 100.0,
+      "net_benefit_full_base": 8720.0,
+      "roi": 0.07
+    },
+    {
+      "uplift": "15%",
+      "offer_cost": 150.0,
+      "net_benefit_full_base": -41280.0,
+      "roi": -0.24
+    },
+    {
+      "uplift": "15%",
+      "offer_cost": 250.0,
+      "net_benefit_full_base": -141280.0,
+      "roi": -0.52
+    },
+    {
+      "uplift": "25%",
+      "offer_cost": 100.0,
+      "net_benefit_full_base": 94530.0,
+      "roi": 0.79
+    },
+    {
+      "uplift": "25%",
+      "offer_cost": 150.0,
+      "net_benefit_full_base": 44530.0,
+      "roi": 0.26
+    },
+    {
+      "uplift": "25%",
+      "offer_cost": 250.0,
+      "net_benefit_full_base": -55470.0,
+      "roi": -0.21
+    },
+    {
+      "uplift": "35%",
+      "offer_cost": 100.0,
+      "net_benefit_full_base": 180345.0,
+      "roi": 1.5
+    },
+    {
+      "uplift": "35%",
+      "offer_cost": 150.0,
+      "net_benefit_full_base": 130345.0,
+      "roi": 0.77
+    },
+    {
+      "uplift": "35%",
+      "offer_cost": 250.0,
+      "net_benefit_full_base": 30345.0,
+      "roi": 0.11
+    }
+  ],
+  "notes": [
+    "Economics are estimated on the 1,000 held-out customers and scaled linearly to 5,000.",
+    "Retention uplift is an assumption, not a measured causal effect; the sensitivity table shows the range.",
+    "Customer value uses forward order revenue for 12 months at a 30% contribution margin.",
+    "Risk-only targeting is shown for contrast: a blanket offer is close to break-even because the offer cost is large relative to average 12-month contribution value."
+  ]
+}

@@ -115,11 +115,13 @@ def _callout(text: str):
 
 def _inr(value: float) -> str:
     value = float(value)
-    if abs(value) >= 1e7:
-        return f"Rs. {value / 1e7:.2f} crore"
-    if abs(value) >= 1e5:
-        return f"Rs. {value / 1e5:.2f} lakh"
-    return f"Rs. {value:,.0f}"
+    sign = "-" if value < 0 else ""
+    amount = abs(value)
+    if amount >= 1e7:
+        return f"{sign}Rs. {amount / 1e7:.2f} crore"
+    if amount >= 1e5:
+        return f"{sign}Rs. {amount / 1e5:.2f} lakh"
+    return f"{sign}Rs. {amount:,.0f}"
 
 
 def _header_footer(canvas, doc):
@@ -762,8 +764,8 @@ def build() -> str:
     story.append(_p("8.4 Value at risk by segment", "H2"))
     actions_show = segment_actions[["segment", "customers", "at_risk_customers", "value_at_risk_12m", "recommended_action"]].copy()
     actions_show.columns = ["Segment", "Customers", "At risk", "12-month value at risk", "Recommended action"]
-    actions_show["12-month value at risk"] = actions_show["12-month value at risk"].map(lambda v: f"{v:,.0f}")
-    story.append(_table(actions_show, [3.6, 1.6, 1.4, 2.8, 8.0], font_size=7.2))
+    actions_show["12-month value at risk"] = actions_show["12-month value at risk"].map(lambda v: f"Rs. {v / 1e5:.1f} L")
+    story.append(_table(actions_show, [3.4, 2.0, 1.3, 2.9, 7.8], font_size=7.2))
     story.append(PageBreak())
 
     # ------------------------------------------------------ 9. Limitations

@@ -1,0 +1,27 @@
+feature,mean_abs_shap,share
+Recency Ratio,0.067,0.2047
+Days Since Last Order,0.0592,0.181
+Satisfaction Score,0.0557,0.1702
+Avg Delivery Delay Days,0.0318,0.0971
+Low Satisfaction Flag,0.0256,0.0782
+Support Calls Per Order,0.0236,0.0721
+Tenure Months,0.0093,0.0285
+Customer Support Calls,0.0083,0.0255
+Revenue To Date,0.0063,0.0193
+Avg Order Value,0.0058,0.0177
+Discount Usage Pct,0.0055,0.017
+Website Visits Per Month,0.005,0.0154
+Orders Per Month,0.0048,0.0146
+Age,0.0047,0.0143
+Delivery Delay Flag,0.0041,0.0125
+Visits Per Order,0.0039,0.0121
+Total Orders,0.0026,0.0081
+City Pune,0.0006,0.0019
+City Lucknow,0.0006,0.0018
+High Discount Flag,0.0005,0.0014
+City Hyderabad,0.0004,0.0012
+Gender Male,0.0004,0.0012
+City Mumbai,0.0004,0.0011
+Gender Female,0.0004,0.0011
+City Delhi,0.0004,0.0011
+City Bengaluru,0.0003,0.001

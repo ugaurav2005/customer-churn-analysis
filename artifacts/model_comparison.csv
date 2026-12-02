@@ -1,0 +1,4 @@
+model,cv_roc_auc,accuracy,precision,recall,f1,roc_auc,pr_auc,threshold,cost_per_customer
+Random Forest,0.745,0.587,0.2698,0.7514,0.3971,0.724,0.4172,0.12,104.45
+XGBoost,0.7431,0.522,0.247,0.8011,0.3776,0.7224,0.3911,0.1,109.77
+Logistic Regression,0.7539,0.516,0.2454,0.8066,0.3763,0.7442,0.419,0.1,114.69

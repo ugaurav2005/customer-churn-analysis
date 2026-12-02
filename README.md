@@ -15,6 +15,7 @@ for themselves**.
 | Metric | Result |
 |---|---|
 | Customers analysed | 5,000 (906 churned, **18.1%** churn rate) |
+| Historical order value from churners | **Rs. 69.8 lakh** |
 | Selected model | **Random Forest** (isotonic-calibrated) |
 | Holdout ROC-AUC | **0.724** |
 | Precision / recall at business threshold (0.12) | **0.270 / 0.751** |
@@ -248,7 +249,7 @@ Every stage writes an artifact; `python -m src.run_pipeline` rebuilds all of the
 |---|---|
 | Satisfaction is the strongest signal | 53% churn at 1 star → 41% at 2 → 22% at 3 → 14% at 4 → 6% at 5 |
 | Recency is the earliest warning | 90+ days inactive: **41.5%** churn vs 15.5% for active customers (+26 pp) |
-| Onboarding is the risk window | ≤12 months tenure: **25.5%** churn vs 14.3% later |
+| Onboarding is the risk window | ≤12 months tenure: **25.3%** churn vs 16.4% later |
 | Delivery delays compound risk | ≤1 day: 13.3% → 3–5 days: 22.3% → 5+ days: **30.7%** |
 | Support friction | 0 calls: 12.5% → 3 calls: 30.4% → 5+ calls: ~48% |
 | Demographics do not explain churn | City range 17.0–19.4%; gender gap 0.3 pp |
@@ -369,7 +370,7 @@ that these are associations, not causal effects.
 
 | # | Recommendation | Evidence |
 |---|---|---|
-| 1 | First-90-days onboarding programme | ≤12 months tenure churns at 25.5% vs 14.3% later |
+| 1 | First-90-days onboarding programme | ≤12 months tenure churns at 25.3% vs 16.4% later |
 | 2 | 24-hour service recovery for dissatisfied customers | Satisfaction ≤2 churns at 41–53% |
 | 3 | Delivery SLA with proactive credits | Delay ≥3 days adds ~16 pp churn |
 | 4 | Support-call triage / first-contact resolution | 3+ calls roughly doubles churn |

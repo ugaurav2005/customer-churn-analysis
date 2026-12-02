@@ -182,7 +182,7 @@ def build() -> str:
     _bullets(
         slide,
         [
-            "18.1% of customers churned — 906 people and roughly Rs. 0.8 crore of historical order value.",
+            "18.1% of customers churned — 906 people and Rs. 69.8 lakh of historical order value.",
             "Churn is concentrated: dissatisfied, recently inactive and service-frustrated customers.",
             "Accuracy is a trap: predicting “nobody churns” scores 82% while catching zero churners.",
             "The business needs a ranked risk score, reason codes and a campaign that pays for itself.",
@@ -206,7 +206,7 @@ def build() -> str:
     _header(slide, "Satisfaction and recency dominate", "The strongest signals are measurable and, importantly, actionable.")
     _fit_picture(slide, "03_churn_by_satisfaction", Inches(0.55), Inches(1.5), Inches(6.1), Inches(4.7))
     _fit_picture(slide, "04_churn_by_tenure", Inches(6.85), Inches(1.5), Inches(6.0), Inches(4.7))
-    _text(slide, "53% churn at 1 star vs 6% at 5 stars; 25% churn in year one vs 14% later.", Inches(0.6), Inches(6.35), Inches(12.2), Inches(0.35), size=13, bold=True, color=NAVY)
+    _text(slide, "53% churn at 1 star vs 6% at 5 stars; 25% churn in year one vs 16% later.", Inches(0.6), Inches(6.35), Inches(12.2), Inches(0.35), size=13, bold=True, color=NAVY)
     _footer_number(slide, 3)
 
     # ---------------------------------------------------------------- Slide 4
@@ -348,7 +348,7 @@ def build() -> str:
     slide = prs.slides.add_slide(blank)
     _header(slide, "Seven retention moves, each tied to evidence", "Sequenced by cost and certainty: fix service first, then spend on targeted outreach.")
     left = [
-        "1. First-90-days onboarding — year-one churn 25.5% vs 14.3% later.",
+        "1. First-90-days onboarding — year-one churn 25.3% vs 16.4% later.",
         "2. 24-hour service recovery — 1–2 star customers churn at 41–53%.",
         "3. Delivery SLA with proactive credits — delay ≥ 3 days adds ~16 pp.",
         "4. Support triage and first-contact resolution — 3+ calls doubles risk.",

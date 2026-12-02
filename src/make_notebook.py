@@ -365,12 +365,12 @@ show("23_calibration_curve")
     )
     md(
         """
-**Model choice.** Random Forest wins on expected business cost per customer (Rs. 104 vs Rs. 108 for
+**Model choice.** Random Forest wins on expected business cost per customer (Rs. 104 vs Rs. 110 for
 XGBoost and Rs. 115 for Logistic Regression on the holdout), with statistically similar ranking
-power (ROC-AUC 0.73–0.75). Logistic Regression has the highest ROC-AUC by a hair, but its
-cost-optimal threshold flags a much larger population for the same benefit. The Random Forest
-therefore offers the better precision/recall trade-off at the operating point management will use,
-and SHAP explanations are exact for tree ensembles.
+power (ROC-AUC 0.72–0.74). Logistic Regression has the highest ROC-AUC by a hair, but its
+cost-optimal threshold flags ~18% more customers for slightly higher recall, which raises campaign
+cost. The Random Forest therefore offers the better precision/recall trade-off at the operating point
+management will use, and SHAP explanations are exact for tree ensembles.
 """
     )
 
@@ -416,11 +416,7 @@ from src.business_impact import run_business_impact
 
 impact = run_business_impact(prepared, metrics, seg)
 print("Assumptions:", json.dumps(impact["assumptions"], indent=2))
-pd.DataFrame([
-    {"Scenario": "All above threshold", **impact["holdout"]["campaign_on_all_at_risk"]},
-    {"Scenario": "Top 20% by risk", **impact["holdout"]["top_20pct_campaign"]},
-    {"Scenario": "Random 20%", **impact["holdout"]["random_top_20pct"]},
-])
+pd.DataFrame(impact["scenarios"])
 """
     )
     code(
@@ -439,11 +435,12 @@ show("30_segment_value_at_risk")
     )
     md(
         """
-**Business case.** Targeting the 20% highest-risk customers captures roughly 60% of all churners —
-about 3× random targeting. With a 25% assumed retention uplift, a Rs. 170 all-in cost per targeted
-customer and Rs. 1,302 average 12-month contribution value, the campaign returns a positive net
-benefit and roughly 3.5× ROI. The sensitivity table shows the result across 15–35% uplift and
-Rs. 100–250 offers.
+**Business case.** Risk ranking finds churners: the top 20% by risk contains ~46% of them, 2.3× random.
+But a blanket offer costs roughly as much as an average save is worth, so risk-only targeting merely
+breaks even. Ranking by **expected value at risk** (churn probability × customer value) makes the same
+budget profitable: +Rs. 8,906 net on 200 held-out customers, which scales to ~Rs. 44,530 net (26% ROI)
+on the full base. Break-even uplift is 19.8%, so the next step is a randomised holdout that measures
+uplift instead of assuming it. The sensitivity table covers 15–35% uplift and Rs. 100–250 offers.
 
 **Recommendations, each tied to a finding**
 

@@ -1,0 +1,335 @@
+{
+  "dataset": {
+    "rows": 5000,
+    "train_rows": 4000,
+    "test_rows": 1000,
+    "features_used": 20,
+    "train_churn_rate": 0.1812,
+    "test_churn_rate": 0.181,
+    "split": "80/20 stratified, random_state=42",
+    "probability_calibration": "isotonic regression on out-of-fold predictions"
+  },
+  "models": {
+    "Logistic Regression": {
+      "model": "Logistic Regression",
+      "best_params": {
+        "clf__C": 0.1,
+        "clf__class_weight": null
+      },
+      "cv_roc_auc": 0.7539,
+      "cv_folds": 5,
+      "fit_seconds": 2.0,
+      "calibration": "isotonic fitted on out-of-fold train predictions",
+      "thresholds": {
+        "default": 0.5,
+        "f1_optimal": 0.23,
+        "cost_optimal": 0.1
+      },
+      "metrics_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.828,
+        "precision": 0.6957,
+        "recall": 0.0884,
+        "f1": 0.1569,
+        "roc_auc": 0.7442,
+        "pr_auc": 0.419,
+        "tn": 812,
+        "fp": 7,
+        "fn": 165,
+        "tp": 16,
+        "targeted": 23,
+        "targeted_share": 0.023,
+        "expected_cost": 202571.0,
+        "cost_per_customer": 202.57
+      },
+      "metrics_at_f1_threshold": {
+        "threshold": 0.23,
+        "accuracy": 0.733,
+        "precision": 0.3595,
+        "recall": 0.6077,
+        "f1": 0.4517,
+        "roc_auc": 0.7442,
+        "pr_auc": 0.419,
+        "tn": 623,
+        "fp": 196,
+        "fn": 71,
+        "tp": 110,
+        "targeted": 306,
+        "targeted_share": 0.306,
+        "expected_cost": 108393.0,
+        "cost_per_customer": 108.39
+      },
+      "metrics_at_cost_threshold": {
+        "threshold": 0.1,
+        "accuracy": 0.516,
+        "precision": 0.2454,
+        "recall": 0.8066,
+        "f1": 0.3763,
+        "roc_auc": 0.7442,
+        "pr_auc": 0.419,
+        "tn": 370,
+        "fp": 449,
+        "fn": 35,
+        "tp": 146,
+        "targeted": 595,
+        "targeted_share": 0.595,
+        "expected_cost": 114690.0,
+        "cost_per_customer": 114.69
+      },
+      "oof_cost_per_customer_at_cost_threshold": 103.23,
+      "test_cost_per_customer": 114.69,
+      "test_roc_auc": 0.7442,
+      "test_pr_auc": 0.419
+    },
+    "Random Forest": {
+      "model": "Random Forest",
+      "best_params": {
+        "clf__n_estimators": 300,
+        "clf__min_samples_leaf": 6,
+        "clf__max_features": 0.5,
+        "clf__max_depth": 6,
+        "clf__class_weight": "balanced"
+      },
+      "cv_roc_auc": 0.745,
+      "cv_folds": 5,
+      "fit_seconds": 202.1,
+      "calibration": "isotonic fitted on out-of-fold train predictions",
+      "thresholds": {
+        "default": 0.5,
+        "f1_optimal": 0.19,
+        "cost_optimal": 0.12
+      },
+      "metrics_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.832,
+        "precision": 0.5867,
+        "recall": 0.2431,
+        "f1": 0.3438,
+        "roc_auc": 0.724,
+        "pr_auc": 0.4172,
+        "tn": 788,
+        "fp": 31,
+        "fn": 137,
+        "tp": 44,
+        "targeted": 75,
+        "targeted_share": 0.075,
+        "expected_cost": 158199.0,
+        "cost_per_customer": 158.2
+      },
+      "metrics_at_f1_threshold": {
+        "threshold": 0.19,
+        "accuracy": 0.714,
+        "precision": 0.3333,
+        "recall": 0.5801,
+        "f1": 0.4234,
+        "roc_auc": 0.724,
+        "pr_auc": 0.4172,
+        "tn": 609,
+        "fp": 210,
+        "fn": 76,
+        "tp": 105,
+        "targeted": 315,
+        "targeted_share": 0.315,
+        "expected_cost": 112851.0,
+        "cost_per_customer": 112.85
+      },
+      "metrics_at_cost_threshold": {
+        "threshold": 0.12,
+        "accuracy": 0.587,
+        "precision": 0.2698,
+        "recall": 0.7514,
+        "f1": 0.3971,
+        "roc_auc": 0.724,
+        "pr_auc": 0.4172,
+        "tn": 451,
+        "fp": 368,
+        "fn": 45,
+        "tp": 136,
+        "targeted": 504,
+        "targeted_share": 0.504,
+        "expected_cost": 104452.0,
+        "cost_per_customer": 104.45
+      },
+      "oof_cost_per_customer_at_cost_threshold": 101.01,
+      "test_cost_per_customer": 104.45,
+      "test_roc_auc": 0.724,
+      "test_pr_auc": 0.4172
+    },
+    "XGBoost": {
+      "model": "XGBoost",
+      "best_params": {
+        "clf__subsample": 1.0,
+        "clf__scale_pos_weight": 1.0,
+        "clf__reg_lambda": 3.0,
+        "clf__n_estimators": 200,
+        "clf__min_child_weight": 1,
+        "clf__max_depth": 4,
+        "clf__learning_rate": 0.03,
+        "clf__colsample_bytree": 1.0
+      },
+      "cv_roc_auc": 0.7431,
+      "cv_folds": 5,
+      "fit_seconds": 30.2,
+      "calibration": "isotonic fitted on out-of-fold train predictions",
+      "thresholds": {
+        "default": 0.5,
+        "f1_optimal": 0.22,
+        "cost_optimal": 0.1
+      },
+      "metrics_at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.824,
+        "precision": 0.551,
+        "recall": 0.1492,
+        "f1": 0.2348,
+        "roc_auc": 0.7224,
+        "pr_auc": 0.3911,
+        "tn": 797,
+        "fp": 22,
+        "fn": 154,
+        "tp": 27,
+        "targeted": 49,
+        "targeted_share": 0.049,
+        "expected_cost": 185933.0,
+        "cost_per_customer": 185.93
+      },
+      "metrics_at_f1_threshold": {
+        "threshold": 0.22,
+        "accuracy": 0.703,
+        "precision": 0.3333,
+        "recall": 0.6409,
+        "f1": 0.4386,
+        "roc_auc": 0.7224,
+        "pr_auc": 0.3911,
+        "tn": 587,
+        "fp": 232,
+        "fn": 65,
+        "tp": 116,
+        "targeted": 348,
+        "targeted_share": 0.348,
+        "expected_cost": 107756.0,
+        "cost_per_customer": 107.76
+      },
+      "metrics_at_cost_threshold": {
+        "threshold": 0.1,
+        "accuracy": 0.522,
+        "precision": 0.247,
+        "recall": 0.8011,
+        "f1": 0.3776,
+        "roc_auc": 0.7224,
+        "pr_auc": 0.3911,
+        "tn": 377,
+        "fp": 442,
+        "fn": 36,
+        "tp": 145,
+        "targeted": 587,
+        "targeted_share": 0.587,
+        "expected_cost": 109769.0,
+        "cost_per_customer": 109.77
+      },
+      "oof_cost_per_customer_at_cost_threshold": 104.81,
+      "test_cost_per_customer": 109.77,
+      "test_roc_auc": 0.7224,
+      "test_pr_auc": 0.3911
+    }
+  },
+  "best_model": "Random Forest",
+  "best_threshold": 0.12,
+  "selection_rule": "Lowest out-of-fold expected business cost per customer, with ROC-AUC as the tie-breaker. Accuracy alone was not used: it rewards a majority-class classifier that misses most churners.",
+  "business_costs": {
+    "false_negative": "lost contribution margin over 12 months for a churner",
+    "false_positive": "offer 150 + contact 20 = 170 Rs.",
+    "avg_12m_customer_value": 1302.0
+  },
+  "top_features": [
+    {
+      "feature": "Satisfaction_Score",
+      "importance_mean": 0.0438,
+      "importance_std": 0.006
+    },
+    {
+      "feature": "Days_Since_Last_Order",
+      "importance_mean": 0.0326,
+      "importance_std": 0.0106
+    },
+    {
+      "feature": "Recency_Ratio",
+      "importance_mean": 0.019,
+      "importance_std": 0.0118
+    },
+    {
+      "feature": "Avg_Delivery_Delay_Days",
+      "importance_mean": 0.0107,
+      "importance_std": 0.0046
+    },
+    {
+      "feature": "Low_Satisfaction_Flag",
+      "importance_mean": 0.0092,
+      "importance_std": 0.0052
+    },
+    {
+      "feature": "Support_Calls_Per_Order",
+      "importance_mean": 0.0039,
+      "importance_std": 0.0054
+    },
+    {
+      "feature": "Discount_Usage_Pct",
+      "importance_mean": 0.0022,
+      "importance_std": 0.001
+    },
+    {
+      "feature": "Website_Visits_Per_Month",
+      "importance_mean": 0.0011,
+      "importance_std": 0.0009
+    },
+    {
+      "feature": "Age",
+      "importance_mean": 0.0005,
+      "importance_std": 0.001
+    },
+    {
+      "feature": "High_Discount_Flag",
+      "importance_mean": 0.0003,
+      "importance_std": 0.0002
+    }
+  ],
+  "comparison_table": [
+    {
+      "model": "Random Forest",
+      "cv_roc_auc": 0.745,
+      "accuracy": 0.587,
+      "precision": 0.2698,
+      "recall": 0.7514,
+      "f1": 0.3971,
+      "roc_auc": 0.724,
+      "pr_auc": 0.4172,
+      "threshold": 0.12,
+      "cost_per_customer": 104.45
+    },
+    {
+      "model": "XGBoost",
+      "cv_roc_auc": 0.7431,
+      "accuracy": 0.522,
+      "precision": 0.247,
+      "recall": 0.8011,
+      "f1": 0.3776,
+      "roc_auc": 0.7224,
+      "pr_auc": 0.3911,
+      "threshold": 0.1,
+      "cost_per_customer": 109.77
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_roc_auc": 0.7539,
+      "accuracy": 0.516,
+      "precision": 0.2454,
+      "recall": 0.8066,
+      "f1": 0.3763,
+      "roc_auc": 0.7442,
+      "pr_auc": 0.419,
+      "threshold": 0.1,
+      "cost_per_customer": 114.69
+    }
+  ],
+  "model_comparison_csv": "D:\\ProjectsFreebuff\\customer-churn-analysis\\artifacts\\model_comparison.csv"
+}

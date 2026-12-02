@@ -1,0 +1,5 @@
+segment_id,customers,churn_rate,tenure,orders,avg_order_value,revenue,recency,discount,visits,support_calls,delay,satisfaction,risk_tier,value_tier,segment,share
+3,688,0.3241,30.82,7.0,1228.59,8579.66,48.47,27.92,7.87,1.02,3.88,2.84,High,Medium,Flight-risk core,0.1376
+2,898,0.2539,32.43,7.41,1201.88,8989.77,45.67,29.75,8.05,2.58,1.28,2.94,High,High,VIP at risk,0.1796
+0,1772,0.171,15.27,3.58,1250.88,4465.52,49.28,28.34,8.14,0.75,1.26,3.92,Medium,Low,Cost-sensitive occasional,0.3544
+1,1642,0.0926,46.37,10.98,1266.07,13887.46,46.61,28.22,7.87,0.73,1.29,3.96,Low,High,Loyal VIPs,0.3284

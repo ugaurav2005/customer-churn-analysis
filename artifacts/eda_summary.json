@@ -1,0 +1,138 @@
+{
+  "customers": 5000,
+  "churned": 906,
+  "retained": 4094,
+  "churn_rate": 0.1812,
+  "avg_order_value": 1244.0,
+  "median_order_value": 1242.55,
+  "avg_tenure_months": 30.7,
+  "avg_orders": 7.17,
+  "avg_satisfaction": 3.61,
+  "historical_revenue": 44691722.0,
+  "revenue_of_churned": 6983609.0,
+  "churn_by_city": {
+    "Mumbai": 0.1944,
+    "Bengaluru": 0.1882,
+    "Pune": 0.1837,
+    "Delhi": 0.1747,
+    "Lucknow": 0.1737,
+    "Hyderabad": 0.1696
+  },
+  "churn_by_gender": {
+    "Female": 0.1795,
+    "Male": 0.1826
+  },
+  "churn_by_satisfaction": {
+    "1": 0.5294,
+    "2": 0.411,
+    "3": 0.2165,
+    "4": 0.1388,
+    "5": 0.0643
+  },
+  "satisfaction_1_vs_5_lift": 8.2,
+  "churn_by_tenure": {
+    "1-6": 0.2462,
+    "7-12": 0.2595,
+    "13-24": 0.2062,
+    "25-36": 0.1616,
+    "37-48": 0.145,
+    "49-60": 0.1423
+  },
+  "tenure_first_year_vs_later": [
+    0.253,
+    0.164
+  ],
+  "churn_by_recency": {
+    "1-15": 0.0842,
+    "16-30": 0.1304,
+    "31-45": 0.141,
+    "46-60": 0.1837,
+    "61-90": 0.2251,
+    "90+": 0.4147
+  },
+  "churn_by_delay": {
+    "<=1": 0.1331,
+    "1-2": 0.1706,
+    "2-3": 0.2232,
+    "3-5": 0.2852,
+    "5+": 0.4271
+  },
+  "churn_by_support_calls": {
+    "0": 0.1252,
+    "1": 0.1737,
+    "2": 0.2131,
+    "3": 0.3036,
+    "4": 0.4
+  },
+  "churn_by_discount": {
+    "0-10": 0.1641,
+    "10-20": 0.169,
+    "20-30": 0.1658,
+    "30-40": 0.1973,
+    "40-50": 0.2118,
+    "50+": 0.1981
+  },
+  "correlation_with_churn": {
+    "Satisfaction_Score": -0.234,
+    "Tenure_Months": -0.106,
+    "Total_Orders": -0.097,
+    "Website_Visits_Per_Month": -0.039,
+    "Avg_Order_Value": -0.017,
+    "Age": 0.017,
+    "Discount_Usage_Pct": 0.041,
+    "Customer_Support_Calls": 0.151,
+    "Avg_Delivery_Delay_Days": 0.151,
+    "Days_Since_Last_Order": 0.233
+  },
+  "driver_lift": [
+    {
+      "driver": "Discount >= 40%",
+      "exposed": 0.206,
+      "rest": 0.174,
+      "lift_pp": 3.2,
+      "n": 1162
+    },
+    {
+      "driver": "Orders <= 2",
+      "exposed": 0.237,
+      "rest": 0.171,
+      "lift_pp": 6.6,
+      "n": 768
+    },
+    {
+      "driver": "Tenure <= 6 months",
+      "exposed": 0.246,
+      "rest": 0.175,
+      "lift_pp": 7.1,
+      "n": 455
+    },
+    {
+      "driver": "Avg delay >= 3 days",
+      "exposed": 0.298,
+      "rest": 0.163,
+      "lift_pp": 13.5,
+      "n": 675
+    },
+    {
+      "driver": "Support calls >= 3",
+      "exposed": 0.329,
+      "rest": 0.165,
+      "lift_pp": 16.3,
+      "n": 484
+    },
+    {
+      "driver": "Recency > 90 days",
+      "exposed": 0.415,
+      "rest": 0.155,
+      "lift_pp": 26.0,
+      "n": 504
+    },
+    {
+      "driver": "Satisfaction <= 2",
+      "exposed": 0.419,
+      "rest": 0.155,
+      "lift_pp": 26.4,
+      "n": 489
+    }
+  ]
+}

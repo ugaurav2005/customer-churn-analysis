@@ -1,0 +1,5 @@
+segment,customers,share_of_base,avg_churn_probability,at_risk_customers,at_risk_share,observed_churn_rate,avg_customer_value_12m,value_at_risk_12m,risk_tier,value_tier,recommended_action
+Cost-sensitive occasional,1772,0.3544,0.1971,1004,0.5666,0.171,1513.0,575762.0,Medium,Low,Email/push re-activation series; test free-shipping threshold instead of discounts.
+VIP at risk,898,0.1796,0.2538,561,0.6247,0.2539,1143.0,276734.0,High,High,"Named account manager, priority delivery promise and a personalised win-back offer within 7 days."
+Flight-risk core,688,0.1376,0.3079,586,0.8517,0.3241,1184.0,259388.0,High,Medium,"Service-recovery call to resolve delivery/support issues, then a time-limited 15% loyalty voucher."
+Loyal VIPs,1642,0.3284,0.1003,310,0.1888,0.0926,1110.0,181592.0,Low,High,"Loyalty tier, referral rewards and exclusive product drops; protect with service SLAs."
