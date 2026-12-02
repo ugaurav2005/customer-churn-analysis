@@ -162,7 +162,11 @@ with st.sidebar:
     st.caption("E-commerce retention analytics · Sigmoid case study")
     st.metric("Customers scored", f"{len(scored):,}")
     st.metric("Observed churn rate", f"{eda['churn_rate']:.1%}")
-    st.metric("Selected model", best_name)
+    st.markdown(
+        "<div style='font-size:0.8rem;color:#5b6472'>Selected model</div>"
+        f"<div style='font-size:1.25rem;font-weight:600;color:#2b2d42;margin:2px 0 14px 0'>{best_name}</div>",
+        unsafe_allow_html=True,
+    )
     st.metric("ROC-AUC (holdout)", f"{best_metrics['roc_auc']:.3f}")
     st.divider()
     st.markdown("**Deployed threshold**")
@@ -191,11 +195,11 @@ st.markdown(
 
 tabs = st.tabs(
     [
-        "Executive summary",
-        "Exploratory analysis",
+        "Summary",
+        "EDA",
         "Segments",
-        "Model performance",
-        "Score a customer",
+        "Model",
+        "Score customer",
         "Explainability",
         "Business impact",
         "Data & method",
@@ -207,10 +211,14 @@ tabs = st.tabs(
 # ---------------------------------------------------------------------------
 with tabs[0]:
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Customers analysed", f"{eda['customers']:,}", f"{eda['churned']:,} churned")
-    col2.metric("Churn rate", f"{eda['churn_rate']:.1%}", "minority class", delta_color="inverse")
-    col3.metric("12-month value at risk", currency(business["full_base_planning"]["value_at_risk_total"]), "predicted churners")
+    col1.metric("Customers analysed", f"{eda['customers']:,}")
+    col2.metric("Churn rate", f"{eda['churn_rate']:.1%}")
+    col3.metric("12-month value at risk", currency(business["full_base_planning"]["value_at_risk_total"]))
     col4.metric("Net campaign benefit", currency(business["full_base_planning"]["net_benefit"]), f"ROI {business['full_base_planning']['roi'] * 100:.0f}%")
+    st.caption(
+        f"{eda['churned']:,} customers churned (an {eda['churn_rate']:.1%} minority class). Value at risk is the "
+        "12-month contribution margin of predicted churners; net benefit is the value-weighted top-20% campaign."
+    )
 
     st.markdown("#### What the data says")
     left, right = st.columns([1.05, 1])
@@ -239,7 +247,7 @@ with tabs[0]:
     with right:
         f = figure("28_cumulative_gains")
         if f:
-            st.image(str(f), caption="Top 20% of customers by risk captures most churners.")
+            st.image(str(f), caption="Top 20% of customers by risk captures most churners.", width="stretch")
         st.caption(
             f"Top 20% captures {business['holdout']['capture_at_top_20pct']:.0%} of churners "
             f"({business['holdout']['lift_vs_random_top_20pct']:.1f}x random targeting)."
@@ -284,7 +292,7 @@ with tabs[1]:
     choice = st.selectbox("Chart", list(charts), format_func=lambda key: key.replace("_", " ").title())
     f = figure(choice)
     if f:
-        st.image(str(f))
+        st.image(str(f), width="stretch")
     st.markdown(f"<div class='insight'>{charts[choice]}</div>", unsafe_allow_html=True)
 
     st.markdown("##### Churn rate by driver")
@@ -378,11 +386,11 @@ with tabs[2]:
     with col1:
         f = figure("17_segment_value_risk_map")
         if f:
-            st.image(str(f))
+            st.image(str(f), width="stretch")
     with col2:
         f = figure("15_segment_size_and_churn")
         if f:
-            st.image(str(f))
+            st.image(str(f), width="stretch")
 
     st.markdown("##### Segment-specific retention actions")
     st.dataframe(
@@ -446,21 +454,21 @@ with tabs[3]:
     with col1:
         f = figure("19_roc_curves")
         if f:
-            st.image(str(f))
+            st.image(str(f), width="stretch")
     with col2:
         f = figure("20_precision_recall_curves")
         if f:
-            st.image(str(f))
+            st.image(str(f), width="stretch")
 
     col1, col2 = st.columns(2)
     with col1:
         f = figure("21_confusion_matrices")
         if f:
-            st.image(str(f))
+            st.image(str(f), width="stretch")
     with col2:
         f = figure("22_threshold_tradeoff")
         if f:
-            st.image(str(f))
+            st.image(str(f), width="stretch")
 
     st.markdown("##### Threshold what-if (holdout data)")
     test_scored = scored[scored["Customer_ID"].isin(test["Customer_ID"])].copy()
@@ -480,7 +488,7 @@ with tabs[3]:
 
     f = figure("23_calibration_curve")
     if f:
-        st.image(str(f), caption="Predicted probabilities track observed churn, so threshold economics are meaningful.")
+        st.image(str(f), caption="Predicted probabilities track observed churn, so threshold economics are meaningful.", width="stretch")
 
 # ---------------------------------------------------------------------------
 # 5. Score a customer
@@ -533,9 +541,9 @@ with tabs[4]:
             ]
         )
         raw = engineer_features(raw)
-        row = raw[bundle["features"]].astype(float).copy()
-        for col in ["Gender", "City"]:
-            row[col] = raw[col].values
+        row = raw[bundle["features"]].copy()
+        numeric_cols = [c for c in bundle["features"] if c not in ("Gender", "City")]
+        row[numeric_cols] = row[numeric_cols].astype(float)
 
         probability = float(calibrated_probability(bundle, row)[0])
         value = float(customer_value(raw).iloc[0])
@@ -561,11 +569,11 @@ with tabs[5]:
     with col1:
         f = figure("25_shap_global_beeswarm")
         if f:
-            st.image(str(f))
+            st.image(str(f), width="stretch")
     with col2:
         f = figure("26_shap_global_bar")
         if f:
-            st.image(str(f))
+            st.image(str(f), width="stretch")
 
     st.markdown("##### Global drivers")
     st.dataframe(
@@ -587,7 +595,7 @@ with tabs[5]:
         st.dataframe(pd.DataFrame(example["top_risk_reducing"]), hide_index=True)
     f = figure("27_shap_individual_waterfall")
     if f:
-        st.image(str(f))
+        st.image(str(f), width="stretch")
 
 # ---------------------------------------------------------------------------
 # 7. Business impact
@@ -615,11 +623,11 @@ with tabs[6]:
     with col1:
         f = figure("28_cumulative_gains")
         if f:
-            st.image(str(f))
+            st.image(str(f), width="stretch")
     with col2:
         f = figure("29_sensitivity_heatmap")
         if f:
-            st.image(str(f))
+            st.image(str(f), width="stretch")
 
     st.markdown("##### Scenario comparison")
     scale = business["full_base_planning"]["scale_factor"]
